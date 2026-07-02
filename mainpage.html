@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="parent_container">
+        <div class="sidebar">
+            
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i>
+                
+                <div>
+                    <h2>FinTrack Pro</h2>
+                    <p>Enterprise Finance</p>
+                
+                </div>
+            </div>   
+        
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="dashboard-view"><i class="fa-solid fa-border-all"></i>
+                    Dashboard</a>
+                <a href="#" class="nav-item" data-target="settings-view"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+
+            <button class="btn-primary" id="openAddModalBtn">
+                <i class="fa-solid fa-plus"></i> Add Transaction
+            </button>
+        </div>
+
+        <main class="right_nav">
+            <header class="header">
+                <div class="right_info">
+                    <div>
+                        <span id="output"></span></div>
+                    <a href="login.html">Logout</a>
+                </div>
+            </header>
+
+            
+
+            <div class="card table-card">
+                            <div class="card-header">
+                                <h3>All Transactions</h3>
+                            </div>
+                            <div style="display: flex; gap: 12px; align-items: center;">
+                                <div class="search-bar">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="text" id="searchInput" placeholder="Search transactions...">
+                                </div>
+                                <select id="typeFilter"
+                                    style="padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-main); color: var(--text-dark); cursor: pointer; outline: none;">
+                                    <option value="all">All Types</option>
+                                    <option value="income">Income Only</option>
+                                    <option value="expense">Expense Only</option>
+                                </select>
+                            </div>
+                            <div style="overflow-x: auto;">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>DATE</th>
+                                            <th>DESCRIPTION</th>
+                                            <th>CATEGORY</th>
+                                            <th>AMOUNT</th>
+                                            <th>ACTIONS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="transactionTableBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+        </main>
+
+        
+    </div>
+
+    <div id="transactionModal" class="modal active">
+        <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Add Transaction</h3>
+                    <span class="close-modal" id="cancelBtn">×</span>
+                </div>
+                <form id="transactionForm">
+                    <input type="hidden" id="txId" value="">
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>Type</label>
+                        <select id="txType" required="">
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>Description</label>
+                        <input type="text" id="txDescription" placeholder="e.g. Amazon, Salary, Coffee" required="">
+                    </div>
+                    <div class="form-row" style="margin-bottom: 12px;">
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="number" id="txAmount" step="0.01" min="0" required="" >
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="txDate" required="" >
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>Category</label>
+                        <select id="txCategory" required="">
+                            <option value="" disabled="" selected="">Select a category</option>
+                            <option value="Food and Dining">Food and Dining</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Recharge and Bills">Recharge and Bills</option>
+                            <option value="Petrol and Auto">Petrol and Auto</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Salary">Salary</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary full-width mt-1">Save Transaction</button>
+                </form>
+            </div>
+        </div>
+
+    <script src="script.js"></script>
+
+
+
+         
+
+
+
+</body>
+</html>
